@@ -11,18 +11,10 @@ add_executable(dataset-baseline-nv main.cpp)
 
 # tiny-cuda-nn
 include(FetchContent)
-set(TCNN_ALLOW_CUBLAS_CUSOLVER OFF CACHE BOOL "" FORCE)
-set(TCNN_BUILD_BENCHMARK OFF CACHE BOOL "" FORCE)
-set(TCNN_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
-set(TCNN_BUILD_NO_FWD_BWD OFF CACHE BOOL "" FORCE)
-set(TCNN_BUILD_TESTS OFF CACHE BOOL "" FORCE)
-set(TCNN_BUILD_WITH_RTC ON CACHE BOOL "" FORCE)
-set(TCNN_BUILD_USE_FAST_MATH ON CACHE BOOL "" FORCE)
-set(TCNN_CUDA_ARCHITECTURES "${CMAKE_CUDA_ARCHITECTURES}" CACHE STRING "" FORCE)
 FetchContent_Declare(
-        tiny-cuda-nn
-        GIT_REPOSITORY https://github.com/NVlabs/tiny-cuda-nn.git
+        threadpool
+        GIT_REPOSITORY https://github.com/modular-ngp/threadpool.git
         GIT_TAG master
 )
-FetchContent_MakeAvailable(tiny-cuda-nn)
-target_link_libraries(dataset-baseline-nv PUBLIC tiny-cuda-nn)
+FetchContent_MakeAvailable(threadpool)
+target_link_libraries(dataset-baseline-nv PRIVATE threadpool::threadpool)
